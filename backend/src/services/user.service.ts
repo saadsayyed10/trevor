@@ -1,5 +1,6 @@
 import bcrypt from "bcryptjs";
 import prisma from "../lib/orm";
+import { generateToken } from "../lib/token";
 
 export const registerUserService = async (email: string, password: string) => {
   const existingUser = await prisma.users.findUnique({
@@ -17,4 +18,21 @@ export const registerUserService = async (email: string, password: string) => {
       password: hashPassword,
     },
   });
+};
+
+export const loginUserService = async (email: string, password: string) => {
+  const user = await prisma.users.findUnique({
+    where: {
+      email,
+    },
+  });
+  if (!user) throw new Error("User with this email doesn't exists");
+
+  const verifyPassword = await bcrypt.compare(password, user.password);
+  if (!verifyPassword)
+    throw new Error("Please enter a correct password to login");
+
+  const token = generateToken(user.id);
+
+  return token;
 };
