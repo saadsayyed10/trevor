@@ -8,7 +8,7 @@ export const registerUserService = async (email: string, password: string) => {
       email,
     },
   });
-  if (existingUser) throw new Error("User with this email already exists");
+  if (existingUser) throw new Error("User with this account already exists");
 
   const hashPassword = await bcrypt.hash(password, 10);
 
@@ -26,7 +26,7 @@ export const loginUserService = async (email: string, password: string) => {
       email,
     },
   });
-  if (!user) throw new Error("User with this email doesn't exists");
+  if (!user) throw new Error("User with this account doesn't exists");
 
   const verifyPassword = await bcrypt.compare(password, user.password);
   if (!verifyPassword)
