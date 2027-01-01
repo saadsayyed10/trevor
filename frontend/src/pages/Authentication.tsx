@@ -3,9 +3,58 @@ import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { toast } from "@/components/ui/toast";
+import { checkAccountExistenceAPI } from "@/api_handlers/user.api";
+import { Spinner } from "@/components/ui/spinner";
 
 const Authentication = () => {
+  const [email, setEmail] = useState<string>("");
+  const [password, setPassword] = useState<string>("");
+
   const [isVerifyAccount, setIsVerifyAccount] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(false);
+
+  const handleCheckAccountExistence = async () => {
+    setLoading(true);
+
+    try {
+      await checkAccountExistenceAPI(email)
+        .then((res) => {
+          const exists = res.data.existingUser;
+
+          if (exists === true) {
+            toast.add({
+              type: "success",
+              title: "Account existence check passed",
+              description: "Please login to your account.",
+            });
+
+            setIsVerifyAccount(false);
+          } else {
+            toast.add({
+              type: "error",
+              title: "Account existence check failed",
+              description: "You are not authorized to use this application.",
+            });
+
+            setEmail("");
+          }
+        })
+        .catch((err) => {
+          toast.add({
+            type: "error",
+            description: err?.response?.data?.error,
+          });
+        });
+    } catch (error: any) {
+      toast.add({
+        type: "error",
+        description: error.message,
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="flex justify-center items-center w-full min-h-screen font-ubuntu bg-neutral-50">
@@ -13,17 +62,32 @@ const Authentication = () => {
         <div className="flex justify-center items-center w-110 h-60 flex-col lg:gap-y-8 border shadow-md rounded-lg lg:p-6 bg-white">
           <div className="flex justify-start items-start flex-col lg:gap-y-2 w-full">
             <Label>Email</Label>
-            <Input className="w-full" placeholder="saad@grove.la" />
+            <Input
+              className="w-full"
+              placeholder="saad@grove.la"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
           </div>
-          <Button className="bg-blue-700 hover:bg-blue-800 w-full" size={"lg"}>
-            Verify Account
+          <Button
+            className="bg-blue-700 hover:bg-blue-800 w-full"
+            size={"lg"}
+            onClick={handleCheckAccountExistence}
+            disabled={loading}
+          >
+            {loading ? <Spinner /> : "Verify Account"}
           </Button>
         </div>
       ) : (
         <div className="flex justify-center items-center w-110 h-60 flex-col lg:gap-y-8 border shadow-md rounded-lg lg:p-6 bg-white">
           <div className="flex justify-start items-start flex-col lg:gap-y-2 w-full">
             <Label>Password</Label>
-            <Input className="w-full" placeholder="************************" />
+            <Input
+              className="w-full"
+              placeholder="************************"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
           </div>
           <Button className="bg-blue-700 hover:bg-blue-800 w-full" size={"lg"}>
             Sign In
