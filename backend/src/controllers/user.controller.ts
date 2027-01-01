@@ -63,10 +63,7 @@ export const accountExistenceController = async (
     );
 
     res.status(200).json({
-      message:
-        existingUser === true
-          ? "Account check: Passed"
-          : "Your account doesn't exist in our servers",
+      existingUser,
     });
   } catch (error: any) {
     return res.status(500).json({ error: error.message });
