@@ -1,7 +1,7 @@
 import bcrypt from "bcryptjs";
 import prisma from "../lib/orm";
 
-export const registerUser = async (email: string, password: string) => {
+export const registerUserService = async (email: string, password: string) => {
   const existingUser = await prisma.users.findUnique({
     where: {
       email,
