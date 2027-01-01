@@ -1,5 +1,6 @@
 import { Router } from "express";
 import {
+  accountExistenceController,
   getUserController,
   loginUserController,
   registerUserController,
@@ -11,6 +12,7 @@ const userRouter = Router();
 userRouter.post("/register", registerUserController);
 userRouter.post("/login", loginUserController);
 
+userRouter.get("/account/check", accountExistenceController);
 userRouter.get("/account", protectRoute, getUserController);
 
 export default userRouter;

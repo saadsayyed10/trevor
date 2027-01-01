@@ -51,23 +51,23 @@ export const accountExistenceController = async (
   req: Request,
   res: Response,
 ) => {
-  const { email } = req.body;
+  const { email } = req.query;
 
   if (!email) {
     return res.status(400).json({ error: "Please enter your email" });
   }
 
   try {
-    const existingUser = await userServices.accountExistenceService(email);
+    const existingUser = await userServices.accountExistenceService(
+      email as string,
+    );
 
-    res
-      .status(200)
-      .json({
-        message:
-          existingUser === true
-            ? "Account check: Passed"
-            : "Your account doesn't exist in our servers",
-      });
+    res.status(200).json({
+      message:
+        existingUser === true
+          ? "Account check: Passed"
+          : "Your account doesn't exist in our servers",
+    });
   } catch (error: any) {
     return res.status(500).json({ error: error.message });
   }
