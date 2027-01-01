@@ -37,6 +37,19 @@ export const loginUserService = async (email: string, password: string) => {
   return token;
 };
 
+export const accountExistenceService = async (email: string) => {
+  const existingUser = await prisma.users.findUnique({
+    where: {
+      email,
+    },
+  });
+  if (existingUser) {
+    return true;
+  }
+
+  return false;
+};
+
 export const getUserService = async (userId: string) => {
   return await prisma.users.findUnique({
     where: {
