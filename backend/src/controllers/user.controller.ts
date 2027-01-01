@@ -47,6 +47,32 @@ export const loginUserController = async (req: Request, res: Response) => {
   }
 };
 
+export const accountExistenceController = async (
+  req: Request,
+  res: Response,
+) => {
+  const { email } = req.body;
+
+  if (!email) {
+    return res.status(400).json({ error: "Please enter your email" });
+  }
+
+  try {
+    const existingUser = await userServices.accountExistenceService(email);
+
+    res
+      .status(200)
+      .json({
+        message:
+          existingUser === true
+            ? "Account check: Passed"
+            : "Your account doesn't exist in our servers",
+      });
+  } catch (error: any) {
+    return res.status(500).json({ error: error.message });
+  }
+};
+
 export const getUserController = async (req: Request, res: Response) => {
   try {
     const userId = (req as any).user.id;
