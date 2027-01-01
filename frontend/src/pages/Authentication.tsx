@@ -10,6 +10,7 @@ import {
 } from "@/api_handlers/user.api";
 import { Spinner } from "@/components/ui/spinner";
 import { useAuth } from "@/hooks/useAuth";
+import { useNavigate } from "react-router-dom";
 
 const Authentication = () => {
   const [email, setEmail] = useState<string>("");
@@ -19,6 +20,7 @@ const Authentication = () => {
 
   const [isVerifyAccount, setIsVerifyAccount] = useState<boolean>(true);
   const [loading, setLoading] = useState<boolean>(false);
+  const router = useNavigate();
 
   const handleCheckAccountExistence = async () => {
     setLoading(true);
@@ -77,6 +79,8 @@ const Authentication = () => {
 
           setEmail("");
           setPassword("");
+
+          router("/sso-callback");
         })
         .catch((err) => {
           toast.add({

@@ -28,4 +28,4 @@ export const useAuth = create<Authentication>((set) => ({
   },
 }));
 
-useAuth.getState().hydrate;
+useAuth.getState().hydrate();
