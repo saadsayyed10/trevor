@@ -46,3 +46,19 @@ export const loginUserController = async (req: Request, res: Response) => {
     return res.status(500).json({ error: error.message });
   }
 };
+
+export const getUserController = async (req: Request, res: Response) => {
+  try {
+    const userId = (req as any).user.id;
+    if (!userId) {
+      res
+        .status(401)
+        .json({ error: "Unauthorized: Please log in to fetch your profile" });
+    }
+
+    const user = await userServices.getUserService(userId!);
+    res.status(200).json({ user });
+  } catch (error: any) {
+    return res.status(500).json({ error: error.message });
+  }
+};
