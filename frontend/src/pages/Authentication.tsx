@@ -111,6 +111,9 @@ const Authentication = () => {
               placeholder="saad@grove.la"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !loading) handleCheckAccountExistence();
+              }}
             />
           </div>
           <Button
@@ -123,7 +126,7 @@ const Authentication = () => {
           </Button>
         </div>
       ) : (
-        <div className="flex justify-center items-center w-110 h-60 flex-col lg:gap-y-8 border shadow-md rounded-lg lg:p-6 bg-white">
+        <div className="flex justify-center items-center w-110 h-60 flex-col lg:gap-y-8 border shadow-md rounded-lg lg:p-6 bg-white animate-in fade-in slide-in-from-bottom-2 duration-300">
           <div className="flex justify-start items-start flex-col lg:gap-y-2 w-full">
             <Label>Password</Label>
             <Input
@@ -132,6 +135,9 @@ const Authentication = () => {
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !loading) handleLoginUser();
+              }}
             />
           </div>
           <Button

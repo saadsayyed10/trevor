@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware/persist";
+import { createJSONStorage, persist } from "zustand/middleware";
 
 interface User {
   id: string | null;

@@ -2,18 +2,27 @@ import { fetchUserAccountAPI } from "@/api_handlers/user.api";
 import { Spinner } from "@/components/ui/spinner";
 import { toast } from "@/components/ui/toast";
 import { useAuth } from "@/hooks/useAuth";
+import { useUser } from "@/hooks/useUser";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 const SSOCallback = () => {
   const { token, logout } = useAuth();
+  const { setId, setEmail, setCreatedAt } = useUser();
+
   const router = useNavigate();
 
   const handleGetProfile = async () => {
     try {
       await fetchUserAccountAPI(token!)
         .then((res) => {
-          console.log(res.data.user);
+          const user = res.data.user;
+          console.log(user);
+
+          setId(user?.id!);
+          setEmail(user?.email!);
+          setCreatedAt(user?.createdAt!);
+
           router("/kanban");
         })
         .catch((err) => {
