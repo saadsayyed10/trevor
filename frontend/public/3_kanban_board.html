@@ -1,0 +1,653 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Board — Altair</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#3730A3',
+        'indigo-brand': '#6366F1',
+        'surface': '#F6F7FB',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-subtle': '#F8FAFC',
+        'outline': '#64748B',
+        'outline-muted': '#94A3B8',
+        'outline-variant': '#E5E7EB',
+        'sidebar': '#0F172A',
+        'on-sidebar': '#F8FAFC',
+        'sidebar-hover': '#1E293B',
+        'sidebar-muted': '#94A3B8',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'success-tint': '#F0FDF4',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-accent': '#D97706',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'warning-tint': '#FFFBEB',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E40AF',
+        'info-tint': '#EFF6FF',
+        'story': '#7C3AED',
+        'on-story': '#FFFFFF',
+        'story-container': '#F3E8FF',
+        'on-story-container': '#5B21B6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar (240px dark navy) -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-sidebar text-on-sidebar flex flex-col justify-between p-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-2xl">
+        <!-- Brand Header -->
+        <div class="flex items-center gap-md px-sm">
+          <div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary shrink-0">
+            <span class="font-headline text-title-md" data-design-text-token="title-md">A</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-sidebar" data-design-text-token="title-md">Altair</span>
+            <span class="font-label text-label-sm text-sidebar-muted" data-design-text-token="label-sm">AI Scrum Board</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation (Board active) -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-xs">
+          <a href="#" class="flex items-center gap-md px-md py-sm rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="#" class="flex items-center gap-md px-md py-sm rounded bg-primary text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_kanban</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Board</span>
+          </a>
+          <a href="#" class="flex items-center justify-between px-md py-sm rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">AI Drafts</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-sm py-xs rounded-full bg-primary text-on-primary tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">6</span>
+            </span>
+          </a>
+          <a href="#" class="flex items-center gap-md px-md py-sm rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Team</span>
+          </a>
+          <a href="#" class="flex items-center gap-md px-md py-sm rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Activity</span>
+          </a>
+          <a href="#" class="flex items-center gap-md px-md py-sm rounded text-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+
+        <!-- Sidebar AI Trigger -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">✨ Generate with AI</span>
+        </button>
+      </div>
+
+      <!-- User Profile Row -->
+      <div class="pt-lg border-t border-sidebar-hover flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-md min-w-0">
+          <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="initials" role="img" aria-label="Sarah Chen" class="w-8 h-8 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+            <span class="font-label text-label-md" data-design-text-token="label-md">SC</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-md text-on-sidebar truncate" data-design-text-token="label-md">Sarah Chen</span>
+            <span class="font-label text-label-sm text-sidebar-muted truncate" data-design-text-token="label-sm">Product Manager</span>
+          </div>
+        </div>
+        <button type="button" aria-label="Account menu" class="text-sidebar-muted hover:text-on-sidebar p-xs rounded transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">unfold_more</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Header Bar -->
+      <header class="h-16 bg-surface-card border-b border-outline-variant px-2xl flex items-center justify-between gap-lg shrink-0">
+        <!-- Left: Project Switcher -->
+        <button type="button" class="flex items-center gap-sm text-left hover:bg-surface px-sm py-xs rounded transition-colors duration-state-change">
+          <div class="flex flex-col">
+            <span class="font-title text-title-sm text-on-surface flex items-center gap-xs" data-design-text-token="title-sm">
+              Altair Web App
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sprint 4 · Checkout Revamp</span>
+          </div>
+        </button>
+
+        <!-- Centre: Global Search -->
+        <div class="flex-1 max-w-md relative flex items-center">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-md pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search tickets…  (⌘K)" aria-label="Search tickets" class="w-full rounded border border-outline-variant bg-surface pl-3xl pr-md py-sm font-body text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change">
+        </div>
+
+        <!-- Right: Utility Actions -->
+        <div class="flex items-center gap-md">
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-variant hover:bg-surface hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread notifications" class="w-2 h-2 rounded-full bg-error absolute top-1.5 right-1.5"></span>
+          </button>
+          <button type="button" aria-label="Help" class="inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-variant hover:bg-surface hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+          </button>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">New Ticket</span>
+          </button>
+          <button type="button" data-component-id="avatar-editable" data-component-type="avatar" data-component-variant="editable" aria-label="Open Sarah Chen profile menu" class="w-8 h-8 rounded-full bg-primary text-on-primary inline-flex items-center justify-center hover:bg-primary-hover transition-colors duration-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">SC</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Board Toolbar -->
+      <section aria-label="Board controls" class="bg-surface-card border-b border-outline-variant px-2xl py-md flex flex-wrap items-center justify-between gap-md">
+        <div class="flex flex-wrap items-center gap-md">
+          <!-- Segmented Toggle: Board | List -->
+          <div class="inline-flex rounded bg-surface p-xs border border-outline-variant">
+            <button type="button" class="px-md py-xs rounded-sm bg-surface-card text-on-surface shadow-sm font-label text-label-md" data-design-text-token="label-md">Board</button>
+            <button type="button" class="px-md py-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md" data-design-text-token="label-md">List</button>
+          </div>
+
+          <!-- Filter Dropdowns -->
+          <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded border border-outline-variant bg-surface-card text-on-surface hover:bg-surface font-label text-label-md" data-design-text-token="label-md">
+            <span>Type</span>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded border border-outline-variant bg-surface-card text-on-surface hover:bg-surface font-label text-label-md" data-design-text-token="label-md">
+            <span>Priority</span>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+
+          <!-- Assignee Avatar Stack -->
+          <div class="flex items-center -space-x-1.5 pl-xs">
+            <span class="w-7 h-7 rounded-full bg-info text-on-info border-2 border-surface-card inline-flex items-center justify-center font-label text-label-sm" data-design-text-token="label-sm">MP</span>
+            <span class="w-7 h-7 rounded-full bg-story text-on-story border-2 border-surface-card inline-flex items-center justify-center font-label text-label-sm" data-design-text-token="label-sm">AM</span>
+            <span class="w-7 h-7 rounded-full bg-warning text-on-warning border-2 border-surface-card inline-flex items-center justify-center font-label text-label-sm" data-design-text-token="label-sm">LP</span>
+            <span class="w-7 h-7 rounded-full bg-primary text-on-primary border-2 border-surface-card inline-flex items-center justify-center font-label text-label-sm" data-design-text-token="label-sm">SC</span>
+          </div>
+
+          <!-- Active Filter Chip -->
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md" data-design-text-token="label-md">
+            type: Bug
+            <button type="button" aria-label="Remove Bug filter" class="hover:text-on-surface inline-flex items-center">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+            </button>
+          </span>
+
+          <button type="button" class="font-label text-label-md text-on-surface-variant hover:text-on-surface" data-design-text-token="label-md">
+            Clear filters
+          </button>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">✨ Generate with AI</span>
+          </button>
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-surface-card text-on-surface border border-outline-variant hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">+ New Ticket</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Main Kanban Board Area (4 Equal Columns) -->
+      <main class="flex-1 p-2xl flex flex-col justify-between gap-lg">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-lg items-start">
+          <!-- Column 1: To Do -->
+          <section class="bg-surface-subtle border border-outline-variant rounded-md p-md flex flex-col gap-md">
+            <header class="flex items-center justify-between px-xs">
+              <div class="flex items-center gap-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-outline" aria-hidden="true"></span>
+                <h2 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">To Do</h2>
+                <span class="px-sm py-xs rounded-full bg-surface-card border border-outline-variant font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">3</span>
+              </div>
+              <div class="flex items-center gap-xs text-on-surface-variant">
+                <button type="button" aria-label="Add ticket to To Do" class="w-7 h-7 rounded hover:bg-surface-card inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                </button>
+                <button type="button" aria-label="To Do column options" class="w-7 h-7 rounded hover:bg-surface-card inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_horiz</span>
+                </button>
+              </div>
+            </header>
+
+            <!-- Ticket 1 -->
+            <article class="bg-surface-card border border-outline-variant rounded-md p-lg shadow-sm hover:border-primary transition-colors duration-state-change flex flex-col gap-md cursor-pointer">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-error" aria-hidden="true"></span>
+                  Bug
+                </span>
+                <span class="px-sm py-xs rounded bg-surface font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">3 pts</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Fix payment timeout on slow networks</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Throttled 3G connections time out during 3DS confirmation handshake.</p>
+              </div>
+              <div class="flex items-center gap-sm">
+                <span class="px-sm py-xs rounded-full bg-error text-on-error font-label text-label-sm" data-design-text-token="label-sm">Critical</span>
+                <span class="px-sm py-xs rounded bg-surface font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">payments</span>
+              </div>
+              <footer class="flex items-center justify-between pt-sm border-t border-outline-variant">
+                <div class="w-6 h-6 rounded-full bg-info text-on-info inline-flex items-center justify-center font-label text-label-sm" data-design-text-token="label-sm">MP</div>
+                <div class="flex items-center gap-md text-on-surface-variant">
+                  <span class="inline-flex items-center gap-xs font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">chat_bubble_outline</span>4
+                  </span>
+                  <span class="inline-flex items-center gap-xs font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">attach_file</span>2
+                  </span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#AL-128</span>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Ticket 2 -->
+            <article class="bg-surface-card border border-outline-variant rounded-md p-lg shadow-sm hover:border-primary transition-colors duration-state-change flex flex-col gap-md cursor-pointer">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-warning-accent" aria-hidden="true"></span>
+                  Spike
+                </span>
+                <span class="px-sm py-xs rounded bg-surface font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2 pts</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Investigate 3D Secure redirect failures</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Safari ITP blocks third-party issuer iframe cookies on return URL.</p>
+              </div>
+              <div class="flex items-center gap-sm">
+                <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Medium</span>
+                <span class="px-sm py-xs rounded bg-surface font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">safari</span>
+              </div>
+              <footer class="flex items-center justify-between pt-sm border-t border-outline-variant">
+                <div class="w-6 h-6 rounded-full bg-surface border border-outline-variant text-on-surface-variant inline-flex items-center justify-center font-label text-label-sm" data-design-text-token="label-sm">?</div>
+                <div class="flex items-center gap-md text-on-surface-variant">
+                  <span class="inline-flex items-center gap-xs font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">chat_bubble_outline</span>1
+                  </span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#AL-131</span>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Ticket 3 -->
+            <article class="bg-surface-card border border-outline-variant rounded-md p-lg shadow-sm hover:border-primary transition-colors duration-state-change flex flex-col gap-md cursor-pointer">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-story-container text-on-story-container font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-story" aria-hidden="true"></span>
+                  Story
+                </span>
+                <span class="px-sm py-xs rounded bg-surface font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">5 pts</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Add coupon code validation</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Validate promo eligibility and minimum basket value before Stripe intent.</p>
+              </div>
+              <div class="flex items-center gap-sm">
+                <span class="px-sm py-xs rounded-full border border-error text-error font-label text-label-sm" data-design-text-token="label-sm">High</span>
+                <span class="px-sm py-xs rounded bg-surface font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">checkout</span>
+              </div>
+              <footer class="flex items-center justify-between pt-sm border-t border-outline-variant">
+                <div class="w-6 h-6 rounded-full bg-story text-on-story inline-flex items-center justify-center font-label text-label-sm" data-design-text-token="label-sm">AM</div>
+                <div class="flex items-center gap-md text-on-surface-variant">
+                  <span class="inline-flex items-center gap-xs font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">chat_bubble_outline</span>2
+                  </span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#AL-134</span>
+                </div>
+              </footer>
+            </article>
+          </section>
+
+          <!-- Column 2: In Progress -->
+          <section class="bg-info-tint border border-info-container rounded-md p-md flex flex-col gap-md">
+            <header class="flex items-center justify-between px-xs">
+              <div class="flex items-center gap-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-info" aria-hidden="true"></span>
+                <h2 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">In Progress</h2>
+                <span class="px-sm py-xs rounded-full bg-surface-card border border-outline-variant font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">7</span>
+              </div>
+              <div class="flex items-center gap-xs text-on-surface-variant">
+                <button type="button" aria-label="Add ticket to In Progress" class="w-7 h-7 rounded hover:bg-surface-card inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                </button>
+                <button type="button" aria-label="In Progress column options" class="w-7 h-7 rounded hover:bg-surface-card inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_horiz</span>
+                </button>
+              </div>
+            </header>
+
+            <!-- Ticket 4 -->
+            <article class="bg-surface-card border border-outline-variant rounded-md p-lg shadow-sm hover:border-primary transition-colors duration-state-change flex flex-col gap-md cursor-pointer">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-story-container text-on-story-container font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-story" aria-hidden="true"></span>
+                  Story
+                </span>
+                <span class="px-sm py-xs rounded bg-surface font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">5 pts</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Implement Stripe checkout retry logic</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Add idempotent retry with exponential backoff on 502/504 responses.</p>
+              </div>
+              <div class="flex items-center gap-sm">
+                <span class="px-sm py-xs rounded-full border border-error text-error font-label text-label-sm" data-design-text-token="label-sm">High</span>
+                <span class="px-sm py-xs rounded bg-surface font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">payments</span>
+              </div>
+              <footer class="flex items-center justify-between pt-sm border-t border-outline-variant">
+                <div class="w-6 h-6 rounded-full bg-story text-on-story inline-flex items-center justify-center font-label text-label-sm" data-design-text-token="label-sm">AM</div>
+                <div class="flex items-center gap-md text-on-surface-variant">
+                  <span class="inline-flex items-center gap-xs font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">chat_bubble_outline</span>3
+                  </span>
+                  <span class="inline-flex items-center gap-xs font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">attach_file</span>1
+                  </span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#AL-124</span>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Ticket 5 -->
+            <article class="bg-surface-card border border-outline-variant rounded-md p-lg shadow-sm hover:border-primary transition-colors duration-state-change flex flex-col gap-md cursor-pointer">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-info-container text-on-info-container font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-info" aria-hidden="true"></span>
+                  Task
+                </span>
+                <span class="px-sm py-xs rounded bg-surface font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">3 pts</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Update webhook signature verification</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Rotate signing secret and verify raw request body before JSON parse.</p>
+              </div>
+              <div class="flex items-center gap-sm">
+                <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Medium</span>
+                <span class="px-sm py-xs rounded bg-surface font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">security</span>
+              </div>
+              <footer class="flex items-center justify-between pt-sm border-t border-outline-variant">
+                <div class="w-6 h-6 rounded-full bg-info text-on-info inline-flex items-center justify-center font-label text-label-sm" data-design-text-token="label-sm">MP</div>
+                <div class="flex items-center gap-md text-on-surface-variant">
+                  <span class="inline-flex items-center gap-xs font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">chat_bubble_outline</span>1
+                  </span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#AL-126</span>
+                </div>
+              </footer>
+            </article>
+          </section>
+
+          <!-- Column 3: In Review (with Drag Ghost + Drop Zone Highlight) -->
+          <section class="bg-warning-tint border-2 border-primary/40 rounded-md p-md flex flex-col gap-md">
+            <header class="flex items-center justify-between px-xs">
+              <div class="flex items-center gap-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-warning-accent" aria-hidden="true"></span>
+                <h2 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">In Review</h2>
+                <span class="px-sm py-xs rounded-full bg-surface-card border border-outline-variant font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">5</span>
+              </div>
+              <div class="flex items-center gap-xs text-on-surface-variant">
+                <button type="button" aria-label="Add ticket to In Review" class="w-7 h-7 rounded hover:bg-surface-card inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                </button>
+                <button type="button" aria-label="In Review column options" class="w-7 h-7 rounded hover:bg-surface-card inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_horiz</span>
+                </button>
+              </div>
+            </header>
+
+            <!-- Highlighted Drop Zone -->
+            <div class="min-h-12 px-md py-sm rounded-md border-2 border-dashed border-primary bg-primary-container/60 flex items-center justify-center">
+              <span class="font-label text-label-md text-on-primary-container" data-design-text-token="label-md">Drop to move here</span>
+            </div>
+
+            <!-- Drag Ghost Card -->
+            <article class="bg-surface-card border-2 border-dashed border-primary rounded-md p-lg shadow-xl rotate-1 flex flex-col gap-md cursor-grabbing">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-info-container text-on-info-container font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-info" aria-hidden="true"></span>
+                  Task
+                </span>
+                <span class="px-sm py-xs rounded bg-surface font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2 pts</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Redesign empty-cart illustration</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Update SVG asset and empty state CTA spacing for checkout drawer.</p>
+              </div>
+              <div class="flex items-center gap-sm">
+                <span class="px-sm py-xs rounded-full bg-surface text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Low</span>
+                <span class="px-sm py-xs rounded bg-surface font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">ui</span>
+              </div>
+              <footer class="flex items-center justify-between pt-sm border-t border-outline-variant">
+                <div class="w-6 h-6 rounded-full bg-warning text-on-warning inline-flex items-center justify-center font-label text-label-sm" data-design-text-token="label-sm">LP</div>
+                <div class="flex items-center gap-md text-on-surface-variant">
+                  <span class="inline-flex items-center gap-xs font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">chat_bubble_outline</span>2
+                  </span>
+                  <span class="inline-flex items-center gap-xs font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">attach_file</span>3
+                  </span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#AL-121</span>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Ticket 7 -->
+            <article class="bg-surface-card border border-outline-variant rounded-md p-lg shadow-sm hover:border-primary transition-colors duration-state-change flex flex-col gap-md cursor-pointer">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-info-container text-on-info-container font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-info" aria-hidden="true"></span>
+                  Task
+                </span>
+                <span class="px-sm py-xs rounded bg-surface font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">1 pt</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Add currency rounding unit tests</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Cover GBP, EUR, and JPY zero-decimal edge cases in subtotal calc.</p>
+              </div>
+              <div class="flex items-center gap-sm">
+                <span class="px-sm py-xs rounded-full bg-surface text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Low</span>
+                <span class="px-sm py-xs rounded bg-surface font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">qa</span>
+              </div>
+              <footer class="flex items-center justify-between pt-sm border-t border-outline-variant">
+                <div class="w-6 h-6 rounded-full bg-warning text-on-warning inline-flex items-center justify-center font-label text-label-sm" data-design-text-token="label-sm">LP</div>
+                <div class="flex items-center gap-md text-on-surface-variant">
+                  <span class="inline-flex items-center gap-xs font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">chat_bubble_outline</span>1
+                  </span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#AL-119</span>
+                </div>
+              </footer>
+            </article>
+          </section>
+
+          <!-- Column 4: Done -->
+          <section class="bg-success-tint border border-success-container rounded-md p-md flex flex-col gap-md">
+            <header class="flex items-center justify-between px-xs">
+              <div class="flex items-center gap-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
+                <h2 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Done</h2>
+                <span class="px-sm py-xs rounded-full bg-surface-card border border-outline-variant font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">18</span>
+              </div>
+              <div class="flex items-center gap-xs text-on-surface-variant">
+                <button type="button" aria-label="Add ticket to Done" class="w-7 h-7 rounded hover:bg-surface-card inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                </button>
+                <button type="button" aria-label="Done column options" class="w-7 h-7 rounded hover:bg-surface-card inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_horiz</span>
+                </button>
+              </div>
+            </header>
+
+            <!-- Ticket 8 -->
+            <article class="bg-surface-card border border-outline-variant rounded-md p-lg shadow-sm hover:border-primary transition-colors duration-state-change flex flex-col gap-md cursor-pointer">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-story-container text-on-story-container font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-story" aria-hidden="true"></span>
+                  Story
+                </span>
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                  Done · 8 pts
+                </span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Add Apple Pay express checkout</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">One-tap payment sheet enabled on Safari and iOS WebKit browsers.</p>
+              </div>
+              <div class="flex items-center gap-sm">
+                <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Medium</span>
+                <span class="px-sm py-xs rounded bg-surface font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">payments</span>
+              </div>
+              <footer class="flex items-center justify-between pt-sm border-t border-outline-variant">
+                <div class="flex items-center -space-x-1.5">
+                  <span class="w-6 h-6 rounded-full bg-info text-on-info border-2 border-surface-card inline-flex items-center justify-center font-label text-label-sm" data-design-text-token="label-sm">MP</span>
+                  <span class="w-6 h-6 rounded-full bg-story text-on-story border-2 border-surface-card inline-flex items-center justify-center font-label text-label-sm" data-design-text-token="label-sm">AM</span>
+                </div>
+                <div class="flex items-center gap-md text-on-surface-variant">
+                  <span class="inline-flex items-center gap-xs font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">chat_bubble_outline</span>5
+                  </span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#AL-112</span>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Ticket 9 -->
+            <article class="bg-surface-card border border-outline-variant rounded-md p-lg shadow-sm hover:border-primary transition-colors duration-state-change flex flex-col gap-md cursor-pointer">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-info-container text-on-info-container font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-info" aria-hidden="true"></span>
+                  Task
+                </span>
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                  3 pts
+                </span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Migrate checkout session to Redis</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Persist cart intent TTL across worker restarts without DB locks.</p>
+              </div>
+              <div class="flex items-center gap-sm">
+                <span class="px-sm py-xs rounded-full border border-error text-error font-label text-label-sm" data-design-text-token="label-sm">High</span>
+                <span class="px-sm py-xs rounded bg-surface font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">infra</span>
+              </div>
+              <footer class="flex items-center justify-between pt-sm border-t border-outline-variant">
+                <div class="w-6 h-6 rounded-full bg-story text-on-story inline-flex items-center justify-center font-label text-label-sm" data-design-text-token="label-sm">AM</div>
+                <div class="flex items-center gap-md text-on-surface-variant">
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#AL-108</span>
+                </div>
+              </footer>
+            </article>
+          </section>
+        </div>
+
+        <!-- Board Footer Strip -->
+        <footer class="flex items-center justify-between pt-sm text-on-surface-variant">
+          <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">
+            24 tickets · Drag cards to move · Click a card to open details
+          </span>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Bottom-Right Floating Toast -->
+    <div role="status" class="fixed bottom-2xl right-2xl z-20 bg-sidebar text-on-sidebar px-lg py-md rounded shadow-lg flex items-center gap-md border border-sidebar-hover">
+      <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span>
+      <span class="font-label text-label-md" data-design-text-token="label-md">Ticket moved to In Review</span>
+      <button type="button" class="font-label text-label-md text-primary-container hover:underline ml-sm" data-design-text-token="label-md">Undo</button>
+    </div>
+  </div>
+
+
+</body></html>
