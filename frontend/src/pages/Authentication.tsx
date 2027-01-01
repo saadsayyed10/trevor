@@ -4,12 +4,18 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast";
-import { checkAccountExistenceAPI } from "@/api_handlers/user.api";
+import {
+  checkAccountExistenceAPI,
+  loginUserAPI,
+} from "@/api_handlers/user.api";
 import { Spinner } from "@/components/ui/spinner";
+import { useAuth } from "@/hooks/useAuth";
 
 const Authentication = () => {
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
+
+  const { setToken } = useAuth();
 
   const [isVerifyAccount, setIsVerifyAccount] = useState<boolean>(true);
   const [loading, setLoading] = useState<boolean>(false);
@@ -56,6 +62,40 @@ const Authentication = () => {
     }
   };
 
+  const handleLoginUser = async () => {
+    setLoading(true);
+
+    try {
+      await loginUserAPI(email, password)
+        .then((res) => {
+          setToken(res.data.token);
+
+          toast.add({
+            type: "success",
+            description: res.data.message + ".",
+          });
+
+          setEmail("");
+          setPassword("");
+        })
+        .catch((err) => {
+          toast.add({
+            type: "error",
+            description: err?.response?.data?.error + ".",
+          });
+
+          setPassword("");
+        });
+    } catch (error: any) {
+      toast.add({
+        type: "error",
+        description: error.message,
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="flex justify-center items-center w-full min-h-screen font-ubuntu bg-neutral-50">
       {isVerifyAccount ? (
@@ -84,13 +124,19 @@ const Authentication = () => {
             <Label>Password</Label>
             <Input
               className="w-full"
-              placeholder="************************"
+              placeholder="*****************"
+              type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
           </div>
-          <Button className="bg-blue-700 hover:bg-blue-800 w-full" size={"lg"}>
-            Sign In
+          <Button
+            className="bg-blue-700 hover:bg-blue-800 w-full"
+            size={"lg"}
+            onClick={handleLoginUser}
+            disabled={loading}
+          >
+            {loading ? <Spinner /> : "Sign In"}
           </Button>
         </div>
       )}
