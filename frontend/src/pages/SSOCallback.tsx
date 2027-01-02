@@ -23,7 +23,7 @@ const SSOCallback = () => {
           setEmail(user?.email!);
           setCreatedAt(user?.createdAt!);
 
-          router("/kanban");
+          router("/workspace");
         })
         .catch((err) => {
           toast.add({
