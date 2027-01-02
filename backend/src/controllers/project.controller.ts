@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import * as projectServices from "../services/project.service";
 
-export const getUserController = async (req: Request, res: Response) => {
+export const createProjectController = async (req: Request, res: Response) => {
   const { name, description, links, images } = req.body;
   if (!name || !description || !links || !images) {
     return res.status(400).json({ error: "Required fields are missing" });
