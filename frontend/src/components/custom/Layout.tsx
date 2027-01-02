@@ -14,7 +14,7 @@ const Layout = () => {
       />
       <Sidebar isSidebarOpen={isSidebarOpen} />
       <div
-        className={`flex justify-start items-start w-full bg-neutral-50 min-h-screen lg:pt-24 font-ubuntu transition-[padding] duration-300 ease-in-out ${
+        className={`flex justify-start items-start w-full bg-neutral-50 min-h-screen lg:pt-24 lg:pr-12 font-ubuntu transition-[padding] duration-300 ease-in-out ${
           isSidebarOpen ? "lg:pl-64" : "lg:pl-0"
         }`}
       >
