@@ -29,7 +29,7 @@ const sidebarContents = [
   },
 ];
 
-const Sidebar = () => {
+const Sidebar = ({ isSidebarOpen }: { isSidebarOpen: boolean }) => {
   const { logout } = useAuth();
   const { reset } = useUser();
 
@@ -49,7 +49,11 @@ const Sidebar = () => {
   };
 
   return (
-    <aside className="flex justify-start items-start flex-col lg:gap-y-2 bg-white font-ubuntu w-60 min-h-screen border absolute left-0 top-0 z-20 lg:p-6">
+    <aside
+      className={`flex justify-start items-start flex-col lg:gap-y-2 bg-white font-ubuntu w-60 min-h-screen border absolute left-0 top-0 z-20 lg:p-6 transition-transform duration-300 ease-in-out ${
+        isSidebarOpen ? "translate-x-0" : "-translate-x-full"
+      }`}
+    >
       {sidebarContents.map((item, idx) => (
         <Button
           variant={"ghost"}
