@@ -13,3 +13,13 @@ model users {
   password  String
   createdAt DateTime @default(now())
 }
+
+model projects {
+  id          String   @id @default(uuid())
+  name        String
+  key         String   @unique
+  description String
+  links       String[]
+  images      String[]
+  createdAt   DateTime @default(now())
+}
