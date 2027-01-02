@@ -45,3 +45,26 @@ export const fetchProjectController = async (req: Request, res: Response) => {
     return res.status(500).json({ error: error.message });
   }
 };
+
+export const deleteProjectController = async (req: Request, res: Response) => {
+  const { projectId } = req.params;
+  if (!projectId) {
+    return res
+      .status(400)
+      .json({ error: "Project ID is required in path param" });
+  }
+
+  try {
+    const userId = (req as any).user.id;
+    if (!userId) {
+      res
+        .status(401)
+        .json({ error: "Unauthorized: Please log in to fetch your profile" });
+    }
+
+    await projectServices.deleteProjectService(projectId as string);
+    res.status(200).json({ message: "Project deletion was successful..." });
+  } catch (error: any) {
+    return res.status(500).json({ error: error.message });
+  }
+};
