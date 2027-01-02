@@ -14,7 +14,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { MoreHorizontalIcon } from "lucide-react";
+import { MoreHorizontalIcon, PlusCircleIcon } from "lucide-react";
 
 const Projects = () => {
   return (
@@ -22,19 +22,19 @@ const Projects = () => {
       <div className="flex justify-between items-center w-full">
         <span />
         <Button className="bg-blue-700 hover:bg-blue-800">
-          Create Project
+          <PlusCircleIcon /> Create Project
         </Button>
       </div>
 
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>#</TableHead>
+            <TableHead></TableHead>
             <TableHead>Title</TableHead>
             <TableHead>Description</TableHead>
             <TableHead>Product</TableHead>
             <TableHead>Code</TableHead>
-            <TableHead className="text-right">Actions</TableHead>
+            <TableHead className="text-right"></TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -55,8 +55,8 @@ const Projects = () => {
                   }
                 />
                 <DropdownMenuContent align="end">
-                  <DropdownMenuItem>Edit</DropdownMenuItem>
-                  <DropdownMenuItem>Duplicate</DropdownMenuItem>
+                  <DropdownMenuItem>Publish</DropdownMenuItem>
+                  <DropdownMenuItem>Manage</DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem variant="destructive">
                     Delete
