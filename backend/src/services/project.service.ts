@@ -36,3 +36,11 @@ export const fetchProjectService = async (userId: string) => {
     },
   });
 };
+
+export const deleteProjectService = async (projectId: string) => {
+  await prisma.projects.delete({
+    where: {
+      id: projectId,
+    },
+  });
+};
