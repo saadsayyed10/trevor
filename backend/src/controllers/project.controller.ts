@@ -29,3 +29,19 @@ export const createProjectController = async (req: Request, res: Response) => {
     return res.status(500).json({ error: error.message });
   }
 };
+
+export const fetchProjectController = async (req: Request, res: Response) => {
+  try {
+    const userId = (req as any).user.id;
+    if (!userId) {
+      res
+        .status(401)
+        .json({ error: "Unauthorized: Please log in to fetch your profile" });
+    }
+
+    const projects = await projectServices.fetchProjectService(userId!);
+    res.status(200).json({ total: projects.length, projects });
+  } catch (error: any) {
+    return res.status(500).json({ error: error.message });
+  }
+};
