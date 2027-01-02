@@ -28,3 +28,11 @@ export const createProjectService = async (
     },
   });
 };
+
+export const fetchProjectService = async (userId: string) => {
+  return await prisma.projects.findMany({
+    where: {
+      userId,
+    },
+  });
+};
