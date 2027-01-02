@@ -12,6 +12,8 @@ model users {
   email     String   @unique
   password  String
   createdAt DateTime @default(now())
+
+  myProjects projects[]
 }
 
 model projects {
@@ -22,4 +24,7 @@ model projects {
   links       String[]
   images      String[]
   createdAt   DateTime @default(now())
+
+  userId String?
+  user   users?  @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
